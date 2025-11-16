@@ -1,0 +1,34 @@
+{
+  "name": "diancan2-saas",
+  "version": "1.0.0",
+  "description": "餐厅点餐SaaS系统 - 企业级多租户解决方案",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "merchant-admin",
+    "platform-admin"
+  ],
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../merchant-admin && npm install && cd ../platform-admin && npm install",
+    "dev:backend": "cd backend && npm run start:dev",
+    "dev:merchant": "cd merchant-admin && npm run dev",
+    "dev:platform": "cd platform-admin && npm run dev",
+    "build:all": "npm run build:backend && npm run build:merchant && npm run build:platform",
+    "build:backend": "cd backend && npm run build",
+    "build:merchant": "cd merchant-admin && npm run build",
+    "build:platform": "cd platform-admin && npm run build",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "keywords": [
+    "restaurant",
+    "ordering",
+    "saas",
+    "wechat-pay",
+    "alipay",
+    "multi-tenant"
+  ],
+  "author": "DianCan Team",
+  "license": "MIT"
+}

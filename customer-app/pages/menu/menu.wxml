@@ -1,0 +1,72 @@
+<view class="container">
+  <!-- 分类导航 -->
+  <view class="category-nav">
+    <scroll-view scroll-y class="category-list">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="category-item {{currentCategory === item.id ? 'active' : ''}}"
+        bindtap="selectCategory"
+        data-id="{{item.id}}"
+      >
+        {{item.name}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 菜品列表 -->
+  <scroll-view scroll-y class="menu-list">
+    <view wx:for="{{menuItems}}" wx:key="id" class="menu-item">
+      <image class="menu-item-image" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="menu-item-info">
+        <view class="menu-item-name">{{item.name}}</view>
+        <view class="menu-item-desc">{{item.description}}</view>
+        <view class="menu-item-tags">
+          <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+        </view>
+        <view class="menu-item-footer">
+          <view class="price">¥{{item.price}}</view>
+          <view class="quantity-control">
+            <view class="btn-minus" bindtap="decreaseQuantity" data-id="{{item.id}}">-</view>
+            <view class="quantity">{{item.quantity || 0}}</view>
+            <view class="btn-plus" bindtap="increaseQuantity" data-item="{{item}}">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 购物车栏 -->
+  <view class="cart-bar">
+    <view class="cart-info" bindtap="showCart">
+      <view class="cart-icon-wrapper">
+        <image class="cart-icon" src="/images/cart.png"></image>
+        <view wx:if="{{cartCount > 0}}" class="cart-badge">{{cartCount}}</view>
+      </view>
+      <view class="cart-total">¥{{cartTotal}}</view>
+    </view>
+    <view class="btn-checkout" bindtap="checkout">去结算</view>
+  </view>
+
+  <!-- 购物车弹窗 -->
+  <view wx:if="{{showCartModal}}" class="cart-modal">
+    <view class="cart-modal-mask" bindtap="hideCart"></view>
+    <view class="cart-modal-content">
+      <view class="cart-header">
+        <text>已选商品</text>
+        <text class="btn-clear" bindtap="clearCart">清空</text>
+      </view>
+      <scroll-view scroll-y class="cart-items">
+        <view wx:for="{{cartItems}}" wx:key="id" class="cart-item">
+          <view class="cart-item-name">{{item.name}}</view>
+          <view class="cart-item-price">¥{{item.price}}</view>
+          <view class="quantity-control">
+            <view class="btn-minus" bindtap="decreaseCartItem" data-index="{{index}}">-</view>
+            <view class="quantity">{{item.quantity}}</view>
+            <view class="btn-plus" bindtap="increaseCartItem" data-index="{{index}}">+</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

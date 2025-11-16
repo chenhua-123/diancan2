@@ -1,0 +1,34 @@
+# 后端Dockerfile
+FROM node:18-alpine AS builder
+
+WORKDIR /app
+
+# 复制package文件
+COPY backend/package*.json ./
+
+# 安装依赖
+RUN npm install --production=false
+
+# 复制源代码
+COPY backend/ ./
+
+# 构建
+RUN npm run build
+
+# 生产镜像
+FROM node:18-alpine
+
+WORKDIR /app
+
+# 复制package文件并安装生产依赖
+COPY backend/package*.json ./
+RUN npm install --production
+
+# 复制构建产物
+COPY --from=builder /app/dist ./dist
+
+# 暴露端口
+EXPOSE 3000
+
+# 启动命令
+CMD ["node", "dist/main.js"]
